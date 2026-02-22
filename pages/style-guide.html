@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Guide | Pluggo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #355872;
+            --primary-hover: #2a4560;
+            --primary-light: #7AAACE;
+            --primary-dark: #254553;
+            --secondary: #9CD5FF;
+            --bg-primary: #0a1628;
+            --bg-secondary: #0f1d32;
+            --bg-tertiary: #162d47;
+            --bg-card: #0d1c33;
+            --text-primary: #F7F8F0;
+            --text-secondary: #b8c5d4;
+            --text-muted: #7a8ba3;
+            --border-color: #1e3a5f;
+            --border-light: #2a4d73;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --gradient-primary: linear-gradient(135deg, #355872 0%, #7AAACE 100%);
+            --gradient-secondary: linear-gradient(135deg, #9CD5FF 0%, #7AAACE 100%);
+            --shadow-glow: 0 0 40px rgba(53, 88, 114, 0.4);
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --transition-base: 200ms ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+        }
+
+        .nav-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .nav-title:first-child {
+            margin-top: 0;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+            margin-bottom: 0.25rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--bg-tertiary);
+            color: var(--primary-light);
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 3rem;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            margin-top: 3rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            max-width: 800px;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Colors */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .color-item {
+            text-align: center;
+        }
+
+        .color-swatch {
+            width: 100%;
+            height: 80px;
+            border-radius: var(--radius-md);
+            margin-bottom: 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .color-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .color-hex {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-family: monospace;
+        }
+
+        /* Typography */
+        .font-demo {
+            margin-bottom: 1.5rem;
+        }
+
+        .font-family {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .font-inter {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-space {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .type-scale {
+            margin-top: 1.5rem;
+        }
+
+        .type-scale div {
+            margin-bottom: 0.5rem;
+        }
+
+        .text-xs { font-size: 0.75rem; }
+        .text-sm { font-size: 0.875rem; }
+        .text-base { font-size: 1rem; }
+        .text-lg { font-size: 1.125rem; }
+        .text-xl { font-size: 1.25rem; }
+        .text-2xl { font-size: 1.5rem; }
+        .text-3xl { font-size: 1.875rem; }
+        .text-4xl { font-size: 2.25rem; }
+        .text-5xl { font-size: 3rem; }
+
+        /* Buttons */
+        .button-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Form Elements */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all var(--transition-base);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            transition: all var(--transition-base);
+        }
+
+        .card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-4px);
+        }
+
+        .card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-text {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+        }
+
+        /* Badges */
+        .badge-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: var(--radius-full);
+        }
+
+        .badge-primary {
+            background: rgba(53, 88, 114, 0.2);
+            color: var(--primary-light);
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .badge-info {
+            background: rgba(122, 170, 206, 0.2);
+            color: var(--secondary);
+        }
+
+        /* Spacing */
+        .spacing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .spacing-item {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+        }
+
+        .spacing-box {
+            background: var(--primary-light);
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.5rem;
+        }
+
+        .spacing-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+            .main-content {
+                margin-left: 240px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <span>Pluggo</span>
+        </a>
+
+        <div class="nav-title">Getting Started</div>
+        <ul class="nav-links">
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#colors" class="active">Colors</a></li>
+            <li><a href="#typography">Typography</a></li>
+            <li><a href="#buttons">Buttons</a></li>
+            <li><a href="#forms">Forms</a></li>
+            <li><a href="#cards">Cards</a></li>
+            <li><a href="#badges">Badges</a></li>
+            <li><a href="#spacing">Spacing</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h1>Style Guide</h1>
+        <p>This style guide documents the visual design system for the Pluggo template, including colors, typography, components, and more.</p>
+
+        <!-- Colors Section -->
+        <section id="colors">
+            <h2>Color Palette</h2>
+            <div class="section">
+                <h3>Primary Colors</h3>
+                <div class="color-grid">
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: #355872;"></div>
+                        <div class="color-name">Primary</div>
+                        <div class="color-hex">#355872</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: #7AAACE;"></div>
+                        <div class="color-name">Primary Light</div>
+                        <div class="color-hex">#7AAACE</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: #9CD5FF;"></div>
+                        <div class="color-name">Secondary</div>
+                        <div class="color-hex">#9CD5FF</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: #F7F8F0;"></div>
+                        <div class="color-name">Text Primary</div>
+                        <div class="color-hex">#F7F8F0</div>
+                    </div>
+                </div>
+
+                <h3>Background Colors</h3>
+                <div class="color-grid">
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: #0a1628;"></div>
+                        <div class="color-name">BG Primary</div>
+                        <div class="color-hex">#0a1628</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: #0f1d32;"></div>
+                        <div class="color-name">BG Secondary</div>
+                        <div class="color-hex">#0f1d32</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: #162d47;"></div>
+                        <div class="color-name">BG Tertiary</div>
+                        <div class="color-hex">#162d47</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: #0d1c33;"></div>
+                        <div class="color-name">BG Card</div>
+                        <div class="color-hex">#0d1c33</div>
+                    </div>
+                </div>
+
+                <h3>Accent Colors</h3>
+                <div class="color-grid">
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: #10b981;"></div>
+                        <div class="color-name">Success</div>
+                        <div class="color-hex">#10b981</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: #f59e0b;"></div>
+                        <div class="color-name">Warning</div>
+                        <div class="color-hex">#f59e0b</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: #ef4444;"></div>
+                        <div class="color-name">Danger</div>
+                        <div class="color-hex">#ef4444</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background: #8b5cf6;"></div>
+                        <div class="color-name">Purple</div>
+                        <div class="color-hex">#8b5cf6</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Typography Section -->
+        <section id="typography">
+            <h2>Typography</h2>
+            <div class="section">
+                <h3>Font Families</h3>
+                <div class="font-demo">
+                    <div class="font-family font-inter">Inter</div>
+                    <p>Primary font for body text and UI elements. Clean, modern, and highly readable.</p>
+                </div>
+                <div class="font-demo">
+                    <div class="font-family font-space">Space Grotesk</div>
+                    <p>Display font for headings. Unique character with a technical, modern feel.</p>
+                </div>
+
+                <h3>Type Scale</h3>
+                <div class="type-scale">
+                    <div class="text-5xl" style="font-family: 'Space Grotesk';">Heading 1 - 3rem</div>
+                    <div class="text-4xl" style="font-family: 'Space Grotesk';">Heading 2 - 2.25rem</div>
+                    <div class="text-3xl" style="font-family: 'Space Grotesk';">Heading 3 - 1.875rem</div>
+                    <div class="text-2xl" style="font-family: 'Space Grotesk';">Heading 4 - 1.5rem</div>
+                    <div class="text-xl" style="font-family: 'Space Grotesk';">Heading 5 - 1.25rem</div>
+                    <div class="text-lg">Body Large - 1.125rem</div>
+                    <div class="text-base">Body - 1rem</div>
+                    <div class="text-sm">Small - 0.875rem</div>
+                    <div class="text-xs">Extra Small - 0.75rem</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Buttons Section -->
+        <section id="buttons">
+            <h2>Buttons</h2>
+            <div class="section">
+                <h3>Primary Button</h3>
+                <div class="button-grid">
+                    <button class="btn btn-primary">Primary Button</button>
+                    <button class="btn btn-primary btn-lg">Large Button</button>
+                    <button class="btn btn-primary btn-sm">Small Button</button>
+                </div>
+
+                <h3>Secondary Button</h3>
+                <div class="button-grid">
+                    <button class="btn btn-secondary">Secondary Button</button>
+                    <button class="btn btn-secondary btn-lg">Large</button>
+                    <button class="btn btn-secondary btn-sm">Small</button>
+                </div>
+
+                <h3>With Icons</h3>
+                <div class="button-grid">
+                    <button class="btn btn-primary"><i class="fas fa-rocket"></i> Get Started</button>
+                    <button class="btn btn-secondary"><i class="fas fa-play"></i> Watch Demo</button>
+                    <button class="btn btn-primary"><i class="fas fa-download"></i> Download</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Forms Section -->
+        <section id="forms">
+            <h2>Form Elements</h2>
+            <div class="section">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Text Input</label>
+                        <input type="text" class="form-input" placeholder="Enter text...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Input</label>
+                        <input type="email" class="form-input" placeholder="Enter email...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password Input</label>
+                        <input type="password" class="form-input" placeholder="Enter password...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Disabled Input</label>
+                        <input type="text" class="form-input" placeholder="Disabled" disabled>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cards Section -->
+        <section id="cards">
+            <h2>Cards</h2>
+            <div class="section">
+                <div class="card-grid">
+                    <div class="card">
+                        <h4 class="card-title">Basic Card</h4>
+                        <p class="card-text">A simple card component with hover effects and a subtle border.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="card-title">Feature Card</h4>
+                        <p class="card-text">Perfect for showcasing features with icons and descriptions.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="card-title">Pricing Card</h4>
+                        <p class="card-text">Ideal for pricing tables and subscription options.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Badges Section -->
+        <section id="badges">
+            <h2>Badges</h2>
+            <div class="section">
+                <div class="badge-grid">
+                    <span class="badge badge-primary">Primary</span>
+                    <span class="badge badge-success">Success</span>
+                    <span class="badge badge-warning">Warning</span>
+                    <span class="badge badge-danger">Danger</span>
+                    <span class="badge badge-info">Info</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spacing Section -->
+        <section id="spacing">
+            <h2>Spacing</h2>
+            <div class="section">
+                <p>Consistent spacing values used throughout the template:</p>
+                <div class="spacing-grid">
+                    <div class="spacing-item">
+                        <div class="spacing-box" style="width: 0.5rem; height: 0.5rem;"></div>
+                        <div class="spacing-label">xs: 0.5rem (8px)</div>
+                    </div>
+                    <div class="spacing-item">
+                        <div class="spacing-box" style="width: 1rem; height: 1rem;"></div>
+                        <div class="spacing-label">sm: 1rem (16px)</div>
+                    </div>
+                    <div class="spacing-item">
+                        <div class="spacing-box" style="width: 1.5rem; height: 1.5rem;"></div>
+                        <div class="spacing-label">md: 1.5rem (24px)</div>
+                    </div>
+                    <div class="spacing-item">
+                        <div class="spacing-box" style="width: 2rem; height: 2rem;"></div>
+                        <div class="spacing-label">lg: 2rem (32px)</div>
+                    </div>
+                    <div class="spacing-item">
+                        <div class="spacing-box" style="width: 3rem; height: 3rem;"></div>
+                        <div class="spacing-label">xl: 3rem (48px)</div>
+                    </div>
+                    <div class="spacing-item">
+                        <div class="spacing-box" style="width: 4rem; height: 4rem;"></div>
+                        <div class="spacing-label">2xl: 4rem (64px)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

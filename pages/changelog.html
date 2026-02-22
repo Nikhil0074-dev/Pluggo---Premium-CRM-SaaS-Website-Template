@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changelog | Pluggo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #355872;
+            --primary-light: #7AAACE;
+            --secondary: #9CD5FF;
+            --bg-primary: #0a1628;
+            --bg-secondary: #0f1d32;
+            --bg-tertiary: #162d47;
+            --bg-card: #0d1c33;
+            --text-primary: #F7F8F0;
+            --text-secondary: #b8c5d4;
+            --text-muted: #7a8ba3;
+            --border-color: #1e3a5f;
+            --gradient-primary: linear-gradient(135deg, #355872 0%, #7AAACE 100%);
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            margin-bottom: 2rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-light);
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .changelog-entry {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .version-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .version-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .version-date {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            text-transform: uppercase;
+        }
+
+        .badge-new {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .badge-fixed {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        .badge-improved {
+            background: rgba(168, 85, 247, 0.2);
+            color: #a855f7;
+        }
+
+        .changelog-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .changelog-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .changelog-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 6px;
+            height: 6px;
+            background: var(--primary-light);
+            border-radius: 50%;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .version-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <span class="logo-text">Pluggo</span>
+        </a>
+
+        <h1>Changelog</h1>
+        <p>All notable changes to the Pluggo template will be documented in this file.</p>
+
+        <!-- Version 2.0.0 -->
+        <div class="changelog-entry">
+            <div class="version-header">
+                <span class="version-number">v2.0.0</span>
+                <span class="version-date">January 2025</span>
+                <span class="badge badge-new">Major Update</span>
+            </div>
+            <h3>New Features</h3>
+            <ul class="changelog-list">
+                <li>Complete new color theme with professional blue palette (#355872, #7AAACE, #9CD5FF)</li>
+                <li>Added password protected page template</li>
+                <li>Enhanced animations with particle effects in hero section</li>
+                <li>New style guide page with all design components</li>
+                <li>Improved responsive navigation with mobile menu</li>
+            </ul>
+            <h3>Improvements</h3>
+            <ul class="changelog-list">
+                <li>Optimized CSS variables for easier customization</li>
+                <li>Better performance with optimized animations</li>
+                <li>Improved accessibility and keyboard navigation</li>
+            </ul>
+        </div>
+
+        <!-- Version 1.5.0 -->
+        <div class="changelog-entry">
+            <div class="version-header">
+                <span class="version-number">v1.5.0</span>
+                <span class="version-date">December 2024</span>
+                <span class="badge badge-improved">Feature</span>
+            </div>
+            <h3>New Features</h3>
+            <ul class="changelog-list">
+                <li>Added pricing comparison table</li>
+                <li>New testimonial carousel component</li>
+                <li>FAQ accordion section</li>
+            </ul>
+            <h3>Improvements</h3>
+            <ul class="changelog-list">
+                <li>Enhanced scroll animations</li>
+                <li>Better mobile responsiveness</li>
+                <li>Updated documentation</li>
+            </ul>
+        </div>
+
+        <!-- Version 1.0.0 -->
+        <div class="changelog-entry">
+            <div class="version-header">
+                <span class="version-number">v1.0.0</span>
+                <span class="version-date">November 2024</span>
+                <span class="badge badge-new">Initial Release</span>
+            </div>
+            <h3>Features</h3>
+            <ul class="changelog-list">
+                <li>Premium CRM SaaS landing page</li>
+                <li>Fully responsive design</li>
+                <li>Modern dark theme aesthetic</li>
+                <li>Built-in animations and interactions</li>
+                <li>SEO optimized structure</li>
+                <li>Custom 404 error page</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
